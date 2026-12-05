@@ -1,7 +1,7 @@
 ---
 // 舊 PHP 站轉址樁（回傳 200 + meta refresh + canonical + noindex），承接 Google 舊索引網址。
-// /products/car.php?title_id=…（舊站商品頁，無對應新頁，收到首頁）
-const target = "/";
+// /products/car.php?title_id=…（舊站商品頁；GSC 顯示「台中／北屯」在地搜尋仍落在這個舊網址，2026-12 改收到台中區域服務頁）
+const target = "/services/taichung/";
 const canonical = "https://www.olderkkk.com" + target;
 ---
 <!doctype html>

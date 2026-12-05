@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ContactCTA from "../../components/ContactCTA.astro";
 import { withBase } from "../../lib/withBase";
-import { absUrl, breadcrumbSchema, serviceSchema } from "../../lib/site";
+import { absUrl, breadcrumbSchema, serviceSchema, SITE, PARKING } from "../../lib/site";
 const base = import.meta.env.BASE_URL;
 const siteHome = absUrl("/", Astro.site, base);
 const pageUrl = absUrl("/services/body-sculpting", Astro.site, base);
@@ -18,11 +18,11 @@ const svc = serviceSchema({
   url: pageUrl,
   siteUrl: siteHome,
 });
-const seoTitle = "體雕・體態訓練｜台中西屯體雕・鄭骨館體雕中心";
-const seoDesc = "台中西屯體雕與體態訓練：從張力平衡、姿勢練習與訓練改善身形線條與體態，而非單純減重。鄭骨館體雕中心，採預約制。";
+const seoTitle = "西屯區體態雕塑・體雕訓練｜台中西屯・鄭骨館體雕中心";
+const seoDesc = "在台中西屯區找體態雕塑：鄭骨館用運動矯正加訓練改善圓肩、骨盆前傾、左右不對稱，不用儀器，也不只是減重。館在工業區一路，附停車場資訊，採預約制。";
 ---
 <Base title={seoTitle} description={seoDesc} schemas={[crumb, svc]}>
-  <h1>體雕・體態訓練</h1>
+  <h1>西屯區體態雕塑・體雕訓練</h1>
   <p class="lead">體雕著重身形線條與張力平衡。很多看起來「壯」或「身形跑掉」的問題，其實跟長期姿勢、肌肉張力失衡比較有關，不見得只是胖瘦。所以我們會從<strong>張力平衡、姿勢練習與訓練</strong>著手，而不是單純減重。</p>
 
   <h2>體雕可以改善哪些狀況？</h2>
@@ -40,6 +40,9 @@ const seoDesc = "台中西屯體雕與體態訓練：從張力平衡、姿勢練
   <p>體雕常與 <a href={withBase("/services/personal-training")}>一對一訓練</a> 與減脂計畫搭配：訓練建立支撐身體的肌力，運動矯正改善排列與張力，兩者一起做，體態才會穩定不易跑回去。</p>
 
   <p>想知道體雕和儀器美體差在哪、第一次來會做什麼，看 <a href={withBase("/health/xitun-one-on-one-body-sculpting-guide")}>西屯找一對一教練與體態雕塑怎麼挑</a>。</p>
+
+  <h2>在西屯哪裡上課</h2>
+  <p>館在 {SITE.addressText}，開車可停附近的 <a href={PARKING.map} target="_blank" rel="noopener">{PARKING.name}</a>，到館路線和初次須知在 <a href={withBase("/booking")}>預約流程</a>。採預約制，一次只帶一位。</p>
 
   <h2>費用與預約</h2>
   <p>體態訓練會依個人狀況規劃運動矯正與訓練的搭配，費用依方案而定。建議先 <a href={withBase("/booking")}>預約諮詢與評估</a>，相關收費見 <a href={withBase("/pricing")}>收費方式</a>。本服務屬一般保健與體態訓練範疇，不涉及醫療療程。</p>

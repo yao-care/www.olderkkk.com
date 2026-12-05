@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ContactCTA from "../../components/ContactCTA.astro";
 import { withBase } from "../../lib/withBase";
-import { absUrl, breadcrumbSchema, serviceSchema } from "../../lib/site";
+import { absUrl, breadcrumbSchema, serviceSchema, SITE, PARKING } from "../../lib/site";
 const base = import.meta.env.BASE_URL;
 const siteHome = absUrl("/", Astro.site, base);
 const pageUrl = absUrl("/services/personal-training", Astro.site, base);
@@ -19,11 +19,11 @@ const svc = serviceSchema({
   siteUrl: siteHome,
   price: 2000,
 });
-const seoTitle = "西屯區一對一教練｜一對一訓練・鄭骨館體雕中心";
-const seoDesc = "台中市西屯區一對一教練課，單堂 2000 元：針對個人張力失衡、身體協調與肌力進行個人化訓練，讓運動矯正後的成果更穩定。鄭骨館體雕中心，採預約制。";
+const seoTitle = "西屯一對一教練・一對一健身｜單堂 2000 元・鄭骨館體雕中心";
+const seoDesc = "台中西屯區一對一健身教練課，單堂 2000 元，沒運動經驗也能從頭練。教練先看體態、肌力與活動度再排課，搭配運動矯正讓體態守得住。工業區一路，採預約制。";
 ---
 <Base title={seoTitle} description={seoDesc} schemas={[crumb, svc]}>
-  <h1>西屯區一對一教練・一對一訓練</h1>
+  <h1>西屯區一對一教練・一對一健身訓練</h1>
   <img class="hero" src={withBase("/images/cc685b243660.webp")} alt="鄭骨館體雕中心一對一肌力與動作訓練，依個人張力失衡與肌力做個人化規劃" loading="eager" />
   <p class="lead">工作室在台中市西屯區工業區一路，由教練全程一對一帶領，針對你的張力失衡、身體協調與肌力進行個人化訓練，幫助身體支撐的張力維持在較中立的位置，讓運動矯正後的成果更穩定。</p>
 
@@ -46,6 +46,9 @@ const seoDesc = "台中市西屯區一對一教練課，單堂 2000 元：針對
   <p>運動矯正協助身體「回正」，訓練協助「維持」。許多人會以 <a href={withBase("/services/body-care")}>全身運動矯正</a> 改善當下的歪斜與痠痛，再用一對一訓練鞏固成果，避免很快又跑回舊習慣。</p>
 
   <p>在西屯找教練不知道怎麼挑、第一次會做什麼，可以先看 <a href={withBase("/health/xitun-one-on-one-body-sculpting-guide")}>西屯找一對一教練與體態雕塑的挑選與第一次流程</a>。</p>
+
+  <h2>在西屯哪裡上課</h2>
+  <p>館在 {SITE.addressText}，不是大型健身房，整個時段只有你跟教練，不用排器材、也不用怕旁邊有人看。開車可停附近的 <a href={PARKING.map} target="_blank" rel="noopener">{PARKING.name}</a>，營業時間和到館方式見 <a href={withBase("/booking")}>預約流程</a>。</p>
 
   <h2>費用與預約</h2>
   <p>一對一教練課單堂 2000 元。建議先 <a href={withBase("/booking")}>預約諮詢與評估</a>，了解身體狀況後再決定。費用以現場或 LINE 最新公告為準，詳見 <a href={withBase("/pricing")}>收費方式</a>。</p>

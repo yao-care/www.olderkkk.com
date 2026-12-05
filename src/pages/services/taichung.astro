@@ -1,0 +1,66 @@
+---
+// 台中區域服務頁：承接「台中／北屯 + 徒手喬骨類」在地搜尋。
+// 依站規用詞政策，頁面只用運動矯正／肌力訓練說法，不寫回禁詞；舊站 /products/car.php 轉址樁指到這裡。
+import Base from "../../layouts/Base.astro";
+import ContactCTA from "../../components/ContactCTA.astro";
+import HoursCard from "../../components/HoursCard.astro";
+import { withBase } from "../../lib/withBase";
+import { absUrl, breadcrumbSchema, serviceSchema, SITE, PARKING, PRICING } from "../../lib/site";
+const base = import.meta.env.BASE_URL;
+const siteHome = absUrl("/", Astro.site, base);
+const pageUrl = absUrl("/services/taichung", Astro.site, base);
+const crumb = breadcrumbSchema([
+  { name: "首頁", url: siteHome },
+  { name: "服務項目", url: absUrl("/services", Astro.site, base) },
+  { name: "台中運動矯正", url: pageUrl },
+]);
+const svc = serviceSchema({
+  name: "台中運動矯正",
+  description: "台中西屯鄭骨館體雕中心的全身運動矯正與肌力訓練，服務台中各區預約客人，不硬扳、不喀一聲。",
+  serviceType: "運動矯正・肌力訓練",
+  url: pageUrl,
+  siteUrl: siteHome,
+});
+const [bodyK, bodyH, coach] = PRICING;
+const seoTitle = "台中運動矯正推薦｜北屯、南屯、西屯來之前先看｜鄭骨館體雕中心";
+const seoDesc = `在台中找人處理高低肩、骨盆歪、腰背卡緊？鄭骨館在西屯，用運動矯正加肌力訓練，不硬扳、不喀一聲。全身一次約 30–40 分鐘、${bodyH.price} 元起，北屯南屯開車過來有停車場，採預約制。`;
+---
+<Base title={seoTitle} description={seoDesc} schemas={[crumb, svc]}>
+  <h1>台中運動矯正：北屯、南屯、西屯來之前先看</h1>
+  <p class="lead">怕被大力喬的人先放心，我們不硬扳、不喀一聲。館裡做的是運動矯正，帶你把該出力的肌肉找回來，再用肌力訓練練穩，讓身體自己撐得住。</p>
+
+  <h2>想找人用力喬一下的，先看這段</h2>
+  <p>如果你要的是躺上去、師傅大力一扳、聽到聲音就下床，那不是我們的做法，可以找專做徒手手法的店。兩種路線差在哪，寫在 <a href={withBase("/health/osteopathy-chiropractic-difference")}>被喬，還是自己練</a>。</p>
+  <p>適合來這裡的，多半是這幾種人：喬完舒服兩三天又回來、高低肩或骨盆歪了好幾年、久坐上班腰背一直緊，或是運動常卡同一個地方。</p>
+
+  <h2>第一次來會做什麼</h2>
+  <ul>
+    <li>先聊你哪裡不舒服、平常怎麼坐怎麼站，看站姿和左右兩邊的出力。</li>
+    <li>做一次<a href={withBase("/services/body-care")}>全身運動矯正</a>，從骨盆、膝蓋、腳踝到肩膀，約 30–40 分鐘。</li>
+    <li>想把成果守住，再排<a href={withBase("/services/personal-training")}>一對一訓練</a>，把該出力的肌肉練起來。</li>
+  </ul>
+  <p>整套觀念怎麼來的，主理的鄭師傅是健美選手出身，寫在 <a href={withBase("/method")}>運動矯正・肌力訓練</a>。</p>
+
+  <h2>費用</h2>
+  <ul>
+    <li>全身運動矯正：鄭師傅 {bodyK.price} 元、何師傅 {bodyH.price} 元，一次 {bodyK.duration}</li>
+    <li>一對一教練課：單堂 {coach.price} 元</li>
+  </ul>
+  <p>價格以現場或 LINE 最新公告為準，完整見 <a href={withBase("/pricing")}>收費方式</a>。</p>
+
+  <h2>從台中各區過來</h2>
+  <p>館在 {SITE.addressText}。從北屯、南屯或市區開車過來，直接導航 <a href={SITE.map} target="_blank" rel="noopener">Google 地圖</a> 就好，車可以停附近的 <a href={PARKING.map} target="_blank" rel="noopener">{PARKING.name}</a>。採預約制，一次只帶一位，出門前先用 LINE 或電話約時間，流程見 <a href={withBase("/booking")}>預約流程與初次須知</a>。</p>
+  <HoursCard />
+
+  <h2>這些情況先看醫生</h2>
+  <p>剛跌倒或撞到、半夜痛醒、手腳麻沒力、痛的範圍越來越大，請先到醫院檢查。有骨質疏鬆、心臟支架或開過背部手術的，預約時先告訴我們。運動矯正屬一般保健，不能取代醫師的診斷。</p>
+
+  <p>想先看看別人怎麼說，部落客、媒體的體驗分享和 Google 上的評論整理在 <a href={withBase("/reviews")}>評價與評論</a>。</p>
+  <ContactCTA />
+</Base>
+<style>
+  .lead { font-size: var(--text-base); color: var(--text-secondary); margin: 1rem 0 1.5rem; }
+  p { font-size: var(--text-base); margin: 1rem 0; }
+  ul { margin: 1rem 0; padding-left: 1.25rem; }
+  li { font-size: var(--text-base); color: var(--text-secondary); margin: 0.5rem 0; }
+</style>
