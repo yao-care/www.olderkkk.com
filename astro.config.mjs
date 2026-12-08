@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -116,7 +117,10 @@ const STUB_PATTERNS = [
 export default defineConfig({
   site: SITE,
   base: BASE,
-  markdown: { rehypePlugins: [rehypeBasePrefix, rehypeAltFill] },
+  // Astro 7：預設 Markdown 處理器改為 Sätteri；本站 rehype 外掛走 unified() 以維持輸出不變。
+  markdown: { processor: unified({ rehypePlugins: [rehypeBasePrefix, rehypeAltFill] }) },
+  // Astro 7 預設改為 'jsx'（會吃掉行內元素間空白），維持 v6 行為。
+  compressHTML: true,
   integrations: [
     mdx(),
     sitemap({
