@@ -5,6 +5,7 @@ import Card from "../../components/Card.astro";
 import { pickOgImage } from "../../lib/ogImage";
 import { absUrl, breadcrumbSchema, articleSchema, youtubeId, videoObjectSchema, faqPageSchema } from "../../lib/site";
 import { withBase } from "../../lib/withBase";
+import { leadDescription, SHORT_SUMMARY } from "../../lib/leadDesc";
 export async function getStaticPaths() {
   const items = await getCollection("health");
   return items.map((a) => ({ params: { slug: a.id } }));
@@ -17,7 +18,12 @@ const firstImg = pickOgImage(entry.body ?? "");
 const base = import.meta.env.BASE_URL;
 const pageUrl = absUrl(`/health/${slug}`, Astro.site, base);
 const seoTitle = `${entry.data.title}｜健康概念分享｜鄭骨館體雕中心`;
-const seoDesc = entry.data.summary || `${entry.data.title}，台中西屯鄭骨館體雕中心健康概念分享。`;
+// summary 太短（<25 字，Bing 判描述太短）時改用正文第一段。
+// DESC_HOLD：seo-ops 實驗對照頁，判定日前不動（最晚 2026-12-27 到期；到期後跑 impact --check 確認沒有新占用再刪掉這份清單）。
+const DESC_HOLD = new Set(["3068", "4626", "4627", "4628", "4629", "4630", "4631", "4632", "4633", "4634"]);
+const summary = entry.data.summary || "";
+const lead = summary.length < SHORT_SUMMARY && !DESC_HOLD.has(slug) ? leadDescription(entry.body ?? "") : null;
+const seoDesc = lead || summary || `${entry.data.title}，台中西屯鄭骨館體雕中心健康概念分享。`;
 const schemas: object[] = [
   breadcrumbSchema([
     { name: "首頁", url: absUrl("/", Astro.site, base) },
