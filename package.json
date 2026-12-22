@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-design.mjs && node scripts/check-content.mjs && node scripts/check-terms.mjs && astro build && node scripts/check-sitemap-noindex.mjs dist",
+    "build": "node scripts/check-design.mjs && node scripts/check-content.mjs && node scripts/check-terms.mjs && astro build && node scripts/check-sitemap-noindex.mjs dist && node scripts/page-gate.mjs dist --site https://www.olderkkk.com",
     "preview": "astro preview",
     "astro": "astro",
     "check:design": "node scripts/check-design.mjs",
