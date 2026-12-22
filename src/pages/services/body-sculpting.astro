@@ -2,7 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import ContactCTA from "../../components/ContactCTA.astro";
 import { withBase } from "../../lib/withBase";
-import { absUrl, breadcrumbSchema, serviceSchema, SITE, PARKING } from "../../lib/site";
+import { absUrl, breadcrumbSchema, serviceSchema, SITE, PARKING, PRICING } from "../../lib/site";
+const bodyFrom = Math.min(...PRICING.filter((p) => p.name.startsWith("運動矯正") && p.price != null).map((p) => p.price!));
+const coach = PRICING.find((p) => p.name === "一對一教練課")!;
 const base = import.meta.env.BASE_URL;
 const siteHome = absUrl("/", Astro.site, base);
 const pageUrl = absUrl("/services/body-sculpting", Astro.site, base);
@@ -19,7 +21,7 @@ const svc = serviceSchema({
   siteUrl: siteHome,
 });
 const seoTitle = "西屯區體態雕塑・體雕訓練｜台中西屯・鄭骨館體雕中心";
-const seoDesc = "在台中西屯區找體態雕塑：鄭骨館用運動矯正加訓練改善圓肩、骨盆前傾、左右不對稱，不用儀器，也不只是減重。館在工業區一路，附停車場資訊，採預約制。";
+const seoDesc = `台中體雕預約：運動矯正單次 ${bodyFrom} 元起、一對一教練課單堂 ${coach.price} 元，用 LINE 或電話約時間。館在西屯工業區一路，北屯開車過來附近可停車，一次只帶一位，改善圓肩、骨盆前傾、左右不對稱。`;
 ---
 <Base title={seoTitle} description={seoDesc} schemas={[crumb, svc]}>
   <h1>西屯區體態雕塑・體雕訓練</h1>
@@ -41,11 +43,16 @@ const seoDesc = "在台中西屯區找體態雕塑：鄭骨館用運動矯正加
 
   <p>想知道體雕和儀器美體差在哪、第一次來會做什麼，看 <a href={withBase("/health/xitun-one-on-one-body-sculpting-guide")}>西屯找一對一教練與體態雕塑怎麼挑</a>。</p>
 
-  <h2>在西屯哪裡上課</h2>
-  <p>館在 {SITE.addressText}，開車可停附近的 <a href={PARKING.map} target="_blank" rel="noopener">{PARKING.name}</a>，到館路線和初次須知在 <a href={withBase("/booking")}>預約流程</a>。採預約制，一次只帶一位。</p>
+  <h2>台中體雕怎麼預約、多少錢？</h2>
+  <ul>
+    <li>費用：運動矯正單次 {bodyFrom} 元起，一對一教練課單堂 {coach.price} 元。要怎麼搭配看個人狀況，價格以現場或 LINE 最新公告為準，完整見 <a href={withBase("/pricing")}>收費方式</a>。</li>
+    <li>預約：加 <a href={SITE.line} target="_blank" rel="noopener">LINE {SITE.lineId}</a> 或打 <a href={`tel:${SITE.tel}`}>{SITE.tel}</a>，告訴我們想改善的地方和方便的時段。小編回覆確認姓名、電話後才算約好。</li>
+    <li>時間：{SITE.hoursText}。</li>
+  </ul>
+  <p>還不確定要上哪一種，可以先約諮詢與評估，流程和初次須知在 <a href={withBase("/booking")}>預約流程</a>。本服務屬一般保健與體態訓練範疇，不涉及醫療療程。</p>
 
-  <h2>費用與預約</h2>
-  <p>體態訓練會依個人狀況規劃運動矯正與訓練的搭配，費用依方案而定。建議先 <a href={withBase("/booking")}>預約諮詢與評估</a>，相關收費見 <a href={withBase("/pricing")}>收費方式</a>。本服務屬一般保健與體態訓練範疇，不涉及醫療療程。</p>
+  <h2>從西屯、北屯過來</h2>
+  <p>館在 {SITE.addressText}，採預約制，一次只帶一位。北屯和市區過來直接導航 <a href={SITE.map} target="_blank" rel="noopener">Google 地圖</a>，車可以停附近的 <a href={PARKING.map} target="_blank" rel="noopener">{PARKING.name}</a>。第一次來會做什麼，看 <a href={withBase("/services/taichung")}>北屯、南屯、西屯來之前先看</a>。</p>
   <ContactCTA />
 </Base>
 <style>
